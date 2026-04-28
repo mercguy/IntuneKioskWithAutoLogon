@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="utf-8"?>
+<AssignedAccessConfiguration
+  xmlns="http://schemas.microsoft.com/AssignedAccess/2017/config"
+  xmlns:rs5="http://schemas.microsoft.com/AssignedAccess/201810/config"
+  xmlns:v3="http://schemas.microsoft.com/AssignedAccess/2020/config"
+  xmlns:v5="http://schemas.microsoft.com/AssignedAccess/2022/config">
+
+  <Profiles>
+    <Profile Id="{a8b1e7c2-6f4d-4f3a-9c2e-1b7d8e5f3a90}" Name="Edge Kiosk AutoLogon">
+
+      <AllAppsList>
+        <AllowedApps>
+          <App DesktopAppPath="%ProgramFiles(x86)%\Microsoft\Edge\Application\msedge.exe" />
+          <App DesktopAppPath="%ProgramFiles(x86)%\Microsoft\Edge\Application\msedge_proxy.exe" />
+          <App AppUserModelId="Microsoft.MicrosoftEdge.Stable_8wekyb3d8bbwe!App" />
+          <App DesktopAppPath="%windir%\explorer.exe" />
+        </AllowedApps>
+      </AllAppsList>
+
+      <rs5:FileExplorerNamespaceRestrictions>
+        <rs5:AllowedNamespace Name="Downloads" />
+        <v3:AllowRemovableDrives />
+      </rs5:FileExplorerNamespaceRestrictions>
+
+      <v5:StartPins>
+        <![CDATA[
+        {
+          "pinnedList": [
+            {
+              "desktopAppLink": "%ALLUSERSPROFILE%\\Microsoft\\Windows\\Start Menu\\Programs\\Microsoft Edge.lnk"
+            }
+          ]
+        }
+        ]]>
+      </v5:StartPins>
+
+      <Taskbar ShowTaskbar="true" />
+
+    </Profile>
+  </Profiles>
+
+  <Configs>
+    <Config>
+      <AutoLogonAccount rs5:DisplayName="KioskUser" />
+      <DefaultProfile Id="{a8b1e7c2-6f4d-4f3a-9c2e-1b7d8e5f3a90}" />
+    </Config>
+  </Configs>
+
+</AssignedAccessConfiguration>
